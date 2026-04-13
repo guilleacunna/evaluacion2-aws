@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reclutamiento Alianza Rebelde</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #000;
+            background-image: radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+                              radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px);
+            background-size: 550px 550px;
+            font-family: 'Orbitron', sans-serif;
+            color: #FFE81F; /* Amarillo Star Wars */
+        }
+        .star-wars-card {
+            background: rgba(20, 20, 20, 0.9);
+            border: 2px solid #FFE81F;
+            box-shadow: 0 0 15px #FFE81F;
+        }
+        input, select { 
+            color: white !important; 
+            background: #1a1a1a !important; 
+            border: 1px solid #FFE81F !important; 
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-6">
+
+    <header class="text-center mb-10">
+        <h1 class="text-4xl md:text-6xl font-bold uppercase tracking-tighter mb-2 italic">Star Wars</h1>
+        <p class="text-xl tracking-widest text-white">Registro de la Alianza Rebelde</p>
+    </header>
+
+    <main class="star-wars-card w-full max-w-md p-8 rounded-lg">
+        {% if mensaje %}
+            <div class="mb-6 p-4 bg-yellow-400 text-black font-bold text-center rounded shadow-lg animate-pulse">
+                {{ mensaje }}
+            </div>
+        {% endif %}
+
+        <form method="POST" class="space-y-6">
+            {% csrf_token %} <div>
+                <label class="block text-xs mb-2 uppercase tracking-widest">Nombre del Recluta</label>
+                <input type="text" name="nombre" required class="w-full p-3 rounded focus:outline-none focus:ring-2 focus:ring-yellow-500">
+            </div>
+            
+            <div>
+                <label class="block text-xs mb-2 uppercase tracking-widest">Planeta de Origen</label>
+                <input type="text" name="planeta" required class="w-full p-3 rounded focus:outline-none focus:ring-2 focus:ring-yellow-500">
+            </div>
+            
+            <div>
+                <label class="block text-xs mb-2 uppercase tracking-widest">Rango Deseado</label>
+                <select name="rango" class="w-full p-3 rounded focus:outline-none">
+                    <option value="Piloto">Piloto de X-Wing</option>
+                    <option value="Jedi">Caballero Jedi</option>
+                    <option value="Mecanico">Ingeniero de Droides</option>
+                </select>
+            </div>
+
+            <button type="submit" class="w-full bg-[#FFE81F] text-black font-bold py-3 rounded uppercase tracking-widest hover:bg-yellow-400 transition shadow-lg">
+                Unirse a la Rebelión
+            </button>
+        </form>
+    </main>
+
+    <footer class="mt-10 text-[10px] text-gray-500 uppercase tracking-[0.3em]">
+        Que la fuerza te acompañe - Evaluación 2 Infraestructura
+    </footer>
+</body>
+</html>
